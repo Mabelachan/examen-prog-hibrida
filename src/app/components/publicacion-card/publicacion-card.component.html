@@ -1,0 +1,32 @@
+<ion-card>
+
+  <ion-img [src]="publicacion.imagen"></ion-img>
+
+  <ion-card-header>
+    <ion-card-title>
+      {{ publicacion.titulo }}
+    </ion-card-title>
+  </ion-card-header>
+
+  <ion-card-content>
+
+    <p>
+      {{ publicacion.descripcion }}
+    </p>
+
+    <p>
+      Fecha:
+      {{ publicacion.fecha }}
+    </p>
+
+    <ion-button
+      color="danger"
+      expand="block"
+      (click)="eliminarPublicacion()"
+    >
+      Eliminar
+    </ion-button>
+
+  </ion-card-content>
+
+</ion-card>

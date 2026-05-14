@@ -68,3 +68,15 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# Android
+/android/.gradle
+/android/local.properties
+/android/captures
+/android/.idea
+
+# Mac/Linux
+.idea_modules/
+
+# Capacitor
+capacitor.config.ts.timestamp-*

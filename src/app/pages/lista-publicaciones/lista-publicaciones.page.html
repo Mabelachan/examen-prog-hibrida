@@ -1,0 +1,35 @@
+<ion-header>
+  <ion-toolbar>
+
+    <ion-title>
+      Mis Publicaciones
+    </ion-title>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <ion-list>
+
+    <app-publicacion-card
+      *ngFor="let publicacion of publicaciones"
+      [publicacion]="publicacion"
+      (eliminar)="eliminarPublicacion($event)"
+    >
+    </app-publicacion-card>
+
+  </ion-list>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+
+    <ion-fab-button
+      aria-label="Nueva publicación"
+      (click)="irCrearPublicacion()"
+    >
+      <ion-icon name="add-outline"></ion-icon>
+    </ion-fab-button>
+
+  </ion-fab>
+
+</ion-content>

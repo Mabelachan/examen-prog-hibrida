@@ -1,0 +1,95 @@
+<ion-header>
+  <ion-toolbar>
+
+    <ion-title>
+      Nueva Publicación
+    </ion-title>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <form [formGroup]="formulario">
+
+    <!-- TITULO -->
+
+    <ion-item>
+      <ion-input
+        label="Título"
+        labelPlacement="floating"
+        formControlName="titulo"
+      >
+      </ion-input>
+    </ion-item>
+
+    <div
+      *ngIf="
+        formulario.get('titulo')?.touched &&
+        formulario.get('titulo')?.invalid
+      "
+    >
+
+      <small *ngIf="formulario.get('titulo')?.errors?.['required']">
+        El título es obligatorio
+      </small>
+
+      <small *ngIf="formulario.get('titulo')?.errors?.['minlength']">
+        El título debe tener mínimo 5 caracteres
+      </small>
+
+    </div>
+
+    <!-- DESCRIPCION -->
+
+    <ion-item class="ion-margin-top">
+      <ion-textarea
+        label="Descripción"
+        labelPlacement="floating"
+        formControlName="descripcion"
+      >
+      </ion-textarea>
+    </ion-item>
+
+    <div
+      *ngIf="
+        formulario.get('descripcion')?.touched &&
+        formulario.get('descripcion')?.invalid
+      "
+    >
+
+      <small *ngIf="formulario.get('descripcion')?.errors?.['required']">
+        La descripción es obligatoria
+      </small>
+
+      <small *ngIf="formulario.get('descripcion')?.errors?.['minlength']">
+        La descripción debe tener mínimo 20 caracteres
+      </small>
+
+    </div>
+    <ion-button
+      expand="block"
+      color="secondary"
+      class="ion-margin-top"
+      (click)="tomarFoto()"
+    >
+      Tomar Foto
+    </ion-button>
+
+    <img
+      *ngIf="imagenPreview"
+      [src]="imagenPreview"
+      alt="Imagen capturada"
+      class="imagen-preview"
+    />
+    <ion-button
+      expand="block"
+      class="ion-margin-top"
+      (click)="guardarPublicacion()"
+    >
+      Guardar Publicación
+    </ion-button>
+
+  </form>
+
+</ion-content>
