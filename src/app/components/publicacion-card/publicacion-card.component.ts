@@ -3,13 +3,14 @@ import { CommonModule } from '@angular/common';
 import { IonicModule } from '@ionic/angular';
 
 import { Publicacion } from 'src/app/models/publicacion.model';
+import { FormatoFechaPipe } from 'src/app/pipes/formato-fecha-pipe';
 
 @Component({
   selector: 'app-publicacion-card',
   templateUrl: './publicacion-card.component.html',
   styleUrls: ['./publicacion-card.component.scss'],
   standalone: true,
-  imports: [CommonModule, IonicModule],
+  imports: [CommonModule, IonicModule, FormatoFechaPipe],
 })
 export class PublicacionCardComponent {
 

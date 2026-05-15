@@ -37,11 +37,10 @@ export class ListaPublicacionesPage {
     void this.router.navigate(['/crear-publicacion']);
   }
 
-  ionViewWillEnter() {
-
+  async ionViewWillEnter() {
+    await this.publicacionesService.asegurarCarga();
     this.publicaciones =
       this.publicacionesService.obtenerPublicaciones();
-
   }
 
   async eliminarPublicacion(id: number) {
@@ -58,12 +57,10 @@ export class ListaPublicacionesPage {
         },
         {
           text: 'Eliminar',
-          handler: () => {
-  
-            this.publicacionesService.eliminarPublicacion(id);
+          handler: async () => {
+            await this.publicacionesService.eliminarPublicacion(id);
             this.publicaciones =
               this.publicacionesService.obtenerPublicaciones();
-  
           }
         }
       ]

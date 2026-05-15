@@ -1,3 +1,14 @@
-ion-fab[slot='fixed'] {
+:host {
+  display: block;
+  height: 100%;
+}
+
+ion-content {
+  /* Space above gesture bar + FAB (avoids list being covered). */
+  --padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+}
+
+ion-fab {
   z-index: 10000;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px)) !important;
 }

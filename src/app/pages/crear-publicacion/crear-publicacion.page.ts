@@ -3,7 +3,8 @@ import { CommonModule } from '@angular/common';
 import { IonicModule } from '@ionic/angular';
 import { Router } from '@angular/router';
 
-import { Camera } from '@capacitor/camera';
+import { Capacitor } from '@capacitor/core';
+import { Camera, MediaResult, MediaType } from '@capacitor/camera';
 
 import { PublicacionesService } from 'src/app/services/publicaciones.service';
 
@@ -62,13 +63,60 @@ export class CrearPublicacionPage {
 
     const imagen = await Camera.takePhoto({
       quality: 90,
-      editable: 'no'
+      editable: 'no',
+      includeMetadata: true,
     });
 
-    this.imagenPreview = imagen.webPath ?? imagen.uri ?? '';
-
+    this.imagenPreview = await this.imagenAPersistir(imagen);
   }
-  guardarPublicacion() {
+
+  private async imagenAPersistir(imagen: MediaResult): Promise<string> {
+    if (imagen.type !== MediaType.Photo) {
+      return '';
+    }
+    if (imagen.thumbnail) {
+      const mime = this.mimeDesdeFormato(imagen.metadata?.format);
+      return `data:${mime};base64,${imagen.thumbnail}`;
+    }
+    if (imagen.webPath?.startsWith('data:')) {
+      return imagen.webPath;
+    }
+    if (imagen.webPath) {
+      const response = await fetch(imagen.webPath);
+      const blob = await response.blob();
+      return await this.blobADataUrl(blob);
+    }
+    if (imagen.uri) {
+      const urlNativo = Capacitor.isNativePlatform()
+        ? Capacitor.convertFileSrc(imagen.uri)
+        : imagen.uri;
+      const response = await fetch(urlNativo);
+      const blob = await response.blob();
+      return await this.blobADataUrl(blob);
+    }
+    return '';
+  }
+
+  private mimeDesdeFormato(formato?: string): string {
+    const f = (formato ?? 'jpeg').toLowerCase().replace('jpg', 'jpeg');
+    if (f === 'png') {
+      return 'image/png';
+    }
+    if (f === 'gif') {
+      return 'image/gif';
+    }
+    return 'image/jpeg';
+  }
+
+  private blobADataUrl(blob: Blob): Promise<string> {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onloadend = () => resolve(reader.result as string);
+      reader.onerror = () => reject(new Error('No se pudo leer la imagen'));
+      reader.readAsDataURL(blob);
+    });
+  }
+  async guardarPublicacion() {
 
     if (this.formulario.invalid) {
   
@@ -89,11 +137,11 @@ export class CrearPublicacionPage {
   
     };
   
-    this.publicacionesService.agregarPublicacion(
+    await this.publicacionesService.agregarPublicacion(
       nuevaPublicacion
     );
   
-    this.router.navigate(['/lista-publicaciones']);
+    await this.router.navigate(['/lista-publicaciones']);
   
   }
 

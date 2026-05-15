@@ -36,6 +36,12 @@
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import '@ionic/angular/css/palettes/dark.system.css';
 
-ion-header {
-    padding-top: env(safe-area-inset-top);
+/* Safe areas: padding on ion-header leaves a gap above the toolbar; apply insets on the toolbar instead. */
+ion-header ion-toolbar {
+  padding-top: env(safe-area-inset-top, 0px);
+  --min-height: calc(56px + env(safe-area-inset-top, 0px));
+}
+
+ion-content {
+  --padding-bottom: env(safe-area-inset-bottom, 0px);
 }
